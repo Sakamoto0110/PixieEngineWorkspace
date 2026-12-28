@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "workplaceSha256": "280ada844330198f7798fb067807e959e21e1fb822bef64762f12c65ebbbf882",
+  "recipeSha256": "de71f7ba4c5a01406b8505e3259ca489d11e19bc788258dfcb7f3d6ca15a8478",
+  "sources": [
+    {
+      "id": "pixieengine",
+      "folder": "PixieEngine",
+      "repository": "https://github.com/Sakamoto0110/PixieEngine.git",
+      "commit": "96423751ab4474b4a56baee8813382195d89d5ea"
+    },
+    {
+      "id": "pixieinspector",
+      "folder": "PixieInspector",
+      "repository": "https://github.com/Sakamoto0110/PixieInspector.git",
+      "commit": "aab3ab5924baefd73625407f619b7cc3e34e6601"
+    },
+    {
+      "id": "pixielib",
+      "folder": "PixieLib",
+      "repository": "https://github.com/Sakamoto0110/PixieLib.git",
+      "commit": "86ce4db66a770070a9fa0eca07fe91eefe9a4bd0"
+    },
+    {
+      "id": "pixieeditor",
+      "folder": "PixieEditor",
+      "repository": "https://github.com/Sakamoto0110/PixieEditor.git",
+      "commit": "735c991eebca04a9d2af28747bc610ed29efd350"
+    }
+  ],
+  "dependencies": [
+    {
+      "kind": "build",
+      "requires": "pixieinspector",
+      "consumer": "pixieeditor"
+    },
+    {
+      "kind": "build",
+      "requires": "pixieengine",
+      "consumer": "pixielib"
+    }
+  ],
+  "packages": [
+    {
+      "id": "engine-sdk",
+      "consumer": "pixieeditor",
+      "manifest": "SDKs/public/0.6.0.0/1db5853b-2024e298/sdk.json",
+      "sha256": "2024e2987c628fe870bc970704cccbd5043e2ee17e1a94c8c2ebcf90edd2b472"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "displayName": "Void Workplace",
+  "governance": {
+    "authority": {
+      "baseline": ".governance/vaw/baseline/README.md",
+      "documentation": ".governance/vaw/0.8/workspace-policy.md"
+    },
+    "blockedOperations": [
+      "push",
+      "publish"
+    ]
+  },
+  "id": "void-workplace",
+  "members": [
+    {
+      "profileId": "pixieengine",
+      "remoteName": "origin"
+    },
+    {
+      "profileId": "pixieinspector",
+      "remoteName": "origin"
+    },
+    {
+      "profileId": "pixielib",
+      "remoteName": "origin"
+    },
+    {
+      "profileId": "pixieeditor",
+      "remoteName": "origin"
+    }
+  ],
+  "platformVersion": "0.17.0.0",
+  "profileRevision": "16",
+  "revision": "24",
+  "schemaVersion": 1
+}

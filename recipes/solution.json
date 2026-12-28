@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "name": "Pixie.Workspace",
+  "configurations": ["Debug", "Release"],
+  "groups": ["Editor", "Engine", "Inspector", "Lib"],
+  "requiredFiles": [],
+  "managed": [
+    {
+      "member": "pixieeditor", "folder": "Editor", "source": "src/PixieEditor.csproj", "startup": true,
+      "verifyFileHash": {
+        "properties": ".local/PixieEditor.props", "targets": "eng/EngineSdk.props",
+        "catalog": "SDKs/public/0.6.0.0/1db5853b-2024e298/sdk.json",
+        "sha256": "2024e2987c628fe870bc970704cccbd5043e2ee17e1a94c8c2ebcf90edd2b472"
+      }
+    },
+    { "member": "pixieinspector", "folder": "Inspector", "source": "PixieInspector.slnx" },
+    { "member": "pixielib", "folder": "Lib/Managed", "source": "dotnet/PixieLib.slnx" }
+  ],
+  "referenceProperties": { "PixieInspectorLocalRoot": "pixieinspector" },
+  "native": [
+    {
+      "member": "pixieengine", "folder": "Engine", "primary": "pixie_shared",
+      "configureProject": true,
+      "declarations": {
+        "CMakeLists.txt": ["pixie_shared"],
+        "capi/CMakeLists.txt": ["pixie-player", "pixie_capi_objects"],
+        "devchannel/CMakeLists.txt": ["pixie_devchannel"],
+        "engine/app/CMakeLists.txt": ["pixie_app"],
+        "engine/core/CMakeLists.txt": ["pixie_core"],
+        "engine/platform/CMakeLists.txt": ["pixie_platform"],
+        "engine/render/CMakeLists.txt": ["pixie_render"],
+        "external/CMakeLists.txt": ["glew", "miniaudio"],
+        "external/glfw/src/CMakeLists.txt": ["glfw"],
+        "external/box2d/src/CMakeLists.txt": ["box2d"],
+        "external/libwebp/CMakeLists.txt": ["webpdecode", "webpdspdecode", "webputilsdecode", "webpdecoder"],
+        "external/pixielib/cpp/CMakeLists.txt": ["pixie_math"],
+        "runtime/CMakeLists.txt": ["pixie_runtime"],
+        "tools/export/CMakeLists.txt": ["pixie-export"]
+      },
+      "subprojects": {
+        "directory": "samples", "function": "pixie_game", "definition": "cmake/PixieGame.cmake"
+      },
+      "tests": {
+        "file": "tests/CMakeLists.txt",
+        "rangeVariable": "data_case",
+        "caseList": "pixie_identity_case_names",
+        "caseTarget": "pixie_identity_target"
+      },
+      "options": {
+        "PIXIE_PLAYER_PROFILE": "DevOps", "PIXIE_OUTPUT_ROOT": "@build/pixieengine/bin",
+        "PIXIE_ENGINE_BUILD_TESTS": "ON", "PIXIE_BUILD_SAMPLES": "ON", "PIXIE_BUILD_TOOLS": "ON"
+      }
+    },
+    {
+      "member": "pixielib", "folder": "Lib/Native", "source": "cpp", "primary": "pixie_math",
+      "configureProject": true,
+      "declarations": { "CMakeLists.txt": ["pixie_math"] },
+      "tests": { "file": "tests/CMakeLists.txt" },
+      "options": {
+        "PIXIE_BUILD_TESTS": "ON",
+        "FETCHCONTENT_SOURCE_DIR_PIXIE_GLM": "@member/pixieengine/external/glm"
+      }
+    }
+  ]
+}
