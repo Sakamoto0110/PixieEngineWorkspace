@@ -7,25 +7,25 @@
       "id": "pixieengine",
       "folder": "PixieEngine",
       "repository": "https://github.com/Sakamoto0110/PixieEngine.git",
-      "commit": "96423751ab4474b4a56baee8813382195d89d5ea"
+      "commit": "131d4ed4227323b6b5ebcdf511f97d00efa9e794"
     },
     {
       "id": "pixieinspector",
       "folder": "PixieInspector",
       "repository": "https://github.com/Sakamoto0110/PixieInspector.git",
-      "commit": "aab3ab5924baefd73625407f619b7cc3e34e6601"
+      "commit": "73a8224887460c8e87b1c0570e95949f87c20410"
     },
     {
       "id": "pixielib",
       "folder": "PixieLib",
       "repository": "https://github.com/Sakamoto0110/PixieLib.git",
-      "commit": "86ce4db66a770070a9fa0eca07fe91eefe9a4bd0"
+      "commit": "738be5f1132ea8b63ceb669d373b1571ac039a51"
     },
     {
       "id": "pixieeditor",
       "folder": "PixieEditor",
       "repository": "https://github.com/Sakamoto0110/PixieEditor.git",
-      "commit": "735c991eebca04a9d2af28747bc610ed29efd350"
+      "commit": "827b924e2e713cb830aed9a4f64549fe356eaa1d"
     }
   ],
   "dependencies": [
