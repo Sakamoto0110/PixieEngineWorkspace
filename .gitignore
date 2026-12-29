@@ -1,0 +1,10 @@
+/*
+!/.gitattributes
+!/.gitignore
+!/Bootstrap.ps1
+!/README.md
+!/composition.json
+!/workplace.json
+!/recipes/
+/recipes/*
+!/recipes/solution.json

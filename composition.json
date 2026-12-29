@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "workplaceSha256": "280ada844330198f7798fb067807e959e21e1fb822bef64762f12c65ebbbf882",
   "recipeSha256": "de71f7ba4c5a01406b8505e3259ca489d11e19bc788258dfcb7f3d6ca15a8478",
   "sources": [
@@ -47,5 +47,6 @@
       "manifest": "SDKs/public/0.6.0.0/1db5853b-2024e298/sdk.json",
       "sha256": "2024e2987c628fe870bc970704cccbd5043e2ee17e1a94c8c2ebcf90edd2b472"
     }
-  ]
+  ],
+  "layout": "workspace-root"
 }

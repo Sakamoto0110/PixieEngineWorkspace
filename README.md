@@ -1,28 +1,33 @@
-# Independent workspace definition
+# Independent workspace
 
-Use a reviewed commit of this repository beside the workspace. Keep the
-workspace root outside Git. Only workplace.json declares membership.
-Its governance paths refer to the installed owner's policies and legacy
-entry points. They do not install governance or select generated solutions.
-The sources table in composition.json resolves each member to its independent
-origin and exact revision. Obtain access to these commits separately. A
-local commit may require an owner-provided source transfer before it is
-available on another machine.
+Clone this repository directly into the desired workspace directory.
+The root records the integration. Each member keeps its own repository and
+origin. Only workplace.json declares membership. The exact source commits,
+package manifests and digests are in composition.json.
 
-Use VAW scripts/workspace-composition.ps1 on Windows with PowerShell 7.5+,
-Git, Visual Studio 2026 including C++ x64, MSBuild and CMake 4.2+, Python 3
-and .NET 10. Create the empty non-Git workspace directory first. Supply the
-absolute Root and DefinitionRoot and the full reviewed Revision. Use the
-acquire action only to fetch missing sources with an explicit SourceBytes
-budget. Existing matching independent checkouts can be used offline.
-Install the external packages listed in composition.json separately.
+## Prepare a fresh clone
 
-Run preview in qualified mode and inspect the file changes, source pins,
-package digests and tool selections. Supply its PlanId to prepare. Repeat
-preview and run verify. On a fresh workstation open the solution in
-Integration. On an activated workstation use the output root returned by
-the command. Nothing here installs the workplace, updates a member,
-publishes a release or grants build, network or deployment authority.
+Use Windows, PowerShell 7.5+, Git, Visual Studio 2026 with MSBuild and the x64
+C++ and CMake components, CMake 4.2+, Python 3 and the required .NET SDK.
+Review the root commit and Bootstrap.ps1 before running it. No VAW installation
+is required. On an installed workspace use the VAW composition command.
+
+1. Run `./Bootstrap.ps1` for offline inspection. Review Revision, Pins,
+   Members, Missing and Packages. Set `$revision` to the approved full
+   workspace commit. Check access to every required product commit.
+2. To fetch missing members, assign an approved positive byte budget to
+   `$budget` and run `./Bootstrap.ps1 -Action acquire -Revision $revision -SourceBytes $budget`.
+   Existing checkouts must be clean and match the pins. A retry reuses
+   completed members. Provision the listed SDKs separately.
+3. Run `$review = ./Bootstrap.ps1 -Action preview -Revision $revision`.
+   Inspect `$review`, its tools, dependencies, output files and sizes.
+4. After approval run `./Bootstrap.ps1 -Action prepare -Revision $revision -PlanId $review.PlanId`.
+   Record the returned OperationId. Run `./Bootstrap.ps1 -Action verify -Revision $revision`
+   and open the solution in Integration. To undo that operation, run
+   `./Bootstrap.ps1 -Action restore -OperationId $operationId` with the recorded ID.
+
+Keep the installation and all generated outputs private. Never force-add
+excluded files. Preparation does not authorize builds or publication.
 
 Build actions require separate authorization, a saved build recipe and
 an absolute CompositionBuildRoot under an approved output root.
