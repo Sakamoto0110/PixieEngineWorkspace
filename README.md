@@ -1,6 +1,6 @@
 # Pixie Engine workspace
 
-[Maintainer handover (PDF, 10 pages)](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/Pixie-Maintainer-Handover.pdf) · [Install the SDK](#install-the-pinned-sdk) · [Build from source](#build-from-source)
+[Maintainer handover (PDF, 13 pages)](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/Pixie-Maintainer-Handover.pdf) · [Install the SDK](#install-the-pinned-sdk) · [Build from source](#build-from-source)
 
 This repository brings four independent projects together. PixieEngine runs
 games. PixieEditor edits scenes and exports games. PixieInspector supplies
@@ -15,6 +15,19 @@ previous maintainer's accounts, local files or a VAW installation.
 For an installed VAW workspace, use the VAW composition command and keep
 its SDK selection separate.
 
+## Taking over maintenance
+
+Use the [maintainer guide](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/README.md) for the first edit, troubleshooting, review and rollback. The [public decision register](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/COORDINATION.md) covers shared work. The [link map](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/ROUTES.md) supplies public routes for references to local governance and sibling projects in all four pinned repositories.
+
+| Goal | Verified inputs and route |
+|---|---|
+| Rebuild the four repositories | Follow the setup below using the pinned SDK 0.6.0.0 with 754 files. |
+| Check editing, history, save, reopen and export | Run the [Editor checks](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/README.md#repeat-the-editor-checks) in the prepared clone. |
+| Compile and export C++ with that SDK | Use the [SDK and CMake procedure](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/NATIVE.md). The integrated Release command can reject this SDK's bundled CRT. |
+| Compile a game through the released Editor | Use [Editor 0.6.0.0 and SDK 0.7.0.0](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/PUBLIC-PAIR.md) in a separate directory. |
+
+See the [test results and known limits](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/VALIDATION.md) before selecting a release. Keep private work, completed transfer forms and credentials outside Git.
+
 ## Prepare a fresh clone
 
 Use Windows x64, PowerShell 7.5+, Git, Python 3.11+, Visual Studio 2026 with
@@ -22,7 +35,9 @@ MSBuild, x64 C++ tools, Windows SDK 10.0.26100.0 and the bundled CMake 4.2+
 component. Install **.NET SDK 10.0.403** exactly. Editor disables roll-forward.
 For a side-by-side install, set `$env:DOTNET_ROOT` to the directory containing
 that `dotnet.exe` and prepend it to `$env:PATH`. The native runtime expects
-AVX2, FMA, F16C and an OpenGL 4.5 core driver.
+AVX2, FMA, F16C and an OpenGL 4.5 core driver. Install the .NET Framework
+4.8.1 runtime for the second managed Lib test. Use the x64 Visual C++ runtime
+and Vulkan loader for Editor. Keep GitHub and NuGet.org reachable.
 
 Use a new, short path. Run the blocks in one PowerShell session and stop on
 the first error. Review the root commit and `Bootstrap.ps1` before running
@@ -133,7 +148,8 @@ dotnet run --project ./PixieLib/dotnet/PixieLib.Tests -c Release -f net10.0 --no
 & ./PixieLib/dotnet/PixieLib.Tests/bin/Release/net481/PixieLib.Tests.exe
 ```
 
-Expect `bindings: 36/36 ok` and two `all checks passed` results. The
+Expect all seven binding groups to pass (108 total, last group `36/36 ok`)
+and two `all checks passed` results. The
 second test executable uses the .NET Framework 4.8.1 runtime.
 Launch `PixieEditor/src/bin/Release/net10.0/PixieEditor.exe`. Use **Choose SDK**
 to select the folder in `$sdk` for a new project. The runtime SDK selection
@@ -168,3 +184,31 @@ $build = Join-Path (Split-Path -Parent $PWD.Path) ("pixie-build-" + [guid]::NewG
 Look under `$build/bin/Release` for `pixie.dll`, `pixie-player.exe`
 and `pixie-export.exe`. Keep the source build separate from the selected
 SDK. The default local development profile is for workstation use.
+
+## License
+
+The workspace, Pixie projects and handover materials are available under the [MIT License](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/LICENSE). Third-party libraries, tools, assets and fonts retain their respective licenses and notices.
+
+```text
+MIT License
+
+Copyright (c) 2026-2027 Rafael Sakamoto
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
