@@ -38,6 +38,38 @@ The licensed root added a separate MIT file and updated the portable bootstrap. 
 | Private recovery | An independent offline restore re-created 83 paths across three copies. File hashes, base commits and all four stash commit IDs matched. The private archive is excluded from the public repository. |
 | Transfer form | All 13 PDF pages rendered. All 27 blank fields survived a populated test-copy save and reopen. The public copy stays blank. |
 
+## Engine main and the Lumen advisory
+
+The [maintenance PR](https://github.com/Sakamoto0110/PixieEngine/pull/17)
+merged at [6ec2e77](https://github.com/Sakamoto0110/PixieEngine/commit/6ec2e77c87041bdc217ddc004af2db79d3a55e79).
+The [required PR checks](https://github.com/Sakamoto0110/PixieEngine/actions/runs/53122490348)
+passed for documentation and the native Debug and Release jobs. The
+[post-merge workflow](https://github.com/Sakamoto0110/PixieEngine/actions/runs/53125938826)
+checks the integrated tree separately.
+
+Read the Lumen job log even when its badge is green. The workflow reports
+that sample separately and tolerates failure. In both the
+[preceding main run](https://github.com/Sakamoto0110/PixieEngine/actions/runs/53117536080/job/164485122601)
+and the [PR run](https://github.com/Sakamoto0110/PixieEngine/actions/runs/53122490348/job/164500718408),
+the Debug and Release checks reached the lift after mounting Power Cell B.
+The test expected Robotics but the player still reported Reception.
+The same scenario passed locally in both configurations at the workspace
+pin `131d4ed`. These observations cover distinct Engine revisions and hosts.
+
+To investigate, use a clean Engine development clone. Compare the
+[lift action](https://github.com/Sakamoto0110/PixieEngine/blob/6ec2e77c87041bdc217ddc004af2db79d3a55e79/samples/lumen-facility/tests/qualify.py#L233)
+and recorded destination after the simulated click. From a prepared CI
+build with the workflow's renderer, run both commands independently.
+
+```powershell
+ctest --preset ci-debug --no-tests=error --output-on-failure -R '^lumen-facility-route$'
+ctest --preset ci-release --no-tests=error --output-on-failure -R '^lumen-facility-route$'
+```
+
+Keep the command, source, renderer, input sequence and first unexpected
+room together. The cause is unresolved. Require the actual room transition
+in both configurations before claiming this route passes on main.
+
 ## Read the boundaries before approving a release
 
 - **Pinned 0.6 SDK and Editor-driven Release compilation.** The stock independent scene test encountered the contract 1 host CRT check. The SDK's bundled CRT was older than the exact compiler build required by that SDK. Use [the SDK build](NATIVE.md) for that baseline or the [released pair](PUBLIC-PAIR.md) for the integrated command.
