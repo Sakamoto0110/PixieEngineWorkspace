@@ -185,9 +185,17 @@ Look under `$build/bin/Release` for `pixie.dll`, `pixie-player.exe`
 and `pixie-export.exe`. Keep the source build separate from the selected
 SDK. The default local development profile is for workstation use.
 
+## Lumen
+
+[Lumen](https://github.com/Sakamoto0110/Lumen) uses PixieEngine to run a playable ship.
+Follow the [Lumen maintainer guide (PDF)](https://github.com/Sakamoto0110/Lumen/blob/main/docs/Lumen-Maintainer-Guide.pdf)
+for the game's public SDK, Windows build and standalone export. The guide
+also traces Violeta's uniform from [Catgirls](https://github.com/Sakamoto0110/CatgirlsWorkspace)
+to the character in the game.
+
 ## License
 
-The workspace, Pixie projects and handover materials are available under the [MIT License](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/LICENSE). Third-party libraries, tools, assets and fonts retain their respective licenses and notices.
+The workspace, Pixie projects and handover materials are available under the [MIT License](LICENSE). Third-party libraries, tools, assets and fonts retain their respective licenses and notices.
 
 ```text
 MIT License

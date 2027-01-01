@@ -2,6 +2,7 @@
 !/.gitattributes
 !/.gitignore
 !/Bootstrap.ps1
+!/LICENSE
 !/README.md
 !/composition.json
 !/workplace.json

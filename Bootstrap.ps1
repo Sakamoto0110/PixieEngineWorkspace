@@ -1,5 +1,6 @@
 #Requires -Version 7.5
-# Generated from the reviewed VAW composition reader. Inspect before running.
+# Derived from the VAW composition reader with support for a root LICENSE.
+# Inspect before running.
 # The default action only reports the pins, existing checkouts and missing members.
 [CmdletBinding()]
 param(
@@ -717,7 +718,7 @@ function Get-CompositionOrder($Workplace, $Definition) {
         Assert-CompositionName $s.repository '^https://[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?/[\w-]+/[A-Za-z0-9_][A-Za-z0-9_.-]*\.git\z'
         Assert-CompositionName $s.commit '^[0-9a-f]{40}\z'
         if ($s.id -cnotin $pending.Keys -or $s.folder -in 'Integration','SDKs','Worktrees','Evidence','artifacts' -or
-            ($Definition.schemaVersion -eq 2 -and $s.folder -in 'recipes','workplace.json','composition.json','README.md','Bootstrap.ps1') -or
+            ($Definition.schemaVersion -eq 2 -and $s.folder -in 'recipes','workplace.json','composition.json','README.md','Bootstrap.ps1','LICENSE') -or
             $folders.ContainsKey($s.folder) -or $origins.ContainsKey($s.repository) -or $s.id -in $folders.Values) {
             throw "Ambiguous repository owner or path for '$($s.id)'."
         }
@@ -842,8 +843,11 @@ function Assert-CompositionPublicText([string]$Text) {
 }
 
 function Get-CompositionIgnoreText {
-    (@('/*','!/.gitattributes','!/.gitignore','!/Bootstrap.ps1','!/README.md','!/composition.json',
-        '!/workplace.json','!/recipes/','/recipes/*','!/recipes/solution.json','') -join [char]10)
+    param([switch]$WithLicense)
+    $lines = @('/*','!/.gitattributes','!/.gitignore','!/Bootstrap.ps1')
+    if ($WithLicense) { $lines += '!/LICENSE' }
+    $lines += '!/README.md','!/composition.json','!/workplace.json','!/recipes/','/recipes/*','!/recipes/solution.json',''
+    $lines -join [char]10
 }
 
 function Assert-CompositionGitEnvironment {
@@ -894,10 +898,15 @@ function Read-CompositionDefinition {
     if ($LASTEXITCODE -or $head -cne $Revision) { throw 'The reviewed composition revision is not checked out.' }
     $expected = @('.gitattributes','README.md','composition.json','recipes/solution.json','workplace.json')
     $tree = @(& git --no-optional-locks --no-lazy-fetch --no-replace-objects -C $DefinitionRoot ls-tree -r --full-tree $Revision)
-    if ($LASTEXITCODE -or $tree.Count -notin 5,7) { throw 'Unexpected composition Git tree.' }
+    if ($LASTEXITCODE -or $tree.Count -notin 5,7,8) { throw 'Unexpected composition Git tree.' }
+    # Legacy definitions have five files. Independent roots add the bootstrap
+    # and ignore policy, with LICENSE as the only permitted eighth file.
+    $independentRoot = $tree.Count -in 7,8
+    $withLicense = $tree.Count -eq 8
     $identity = $null
-    if ($tree.Count -eq 7) {
+    if ($independentRoot) {
         $expected += '.gitignore','Bootstrap.ps1'
+        if ($withLicense) { $expected += 'LICENSE' }
         $identity = Get-CompositionRootIdentity $DefinitionRoot
         $index = @(& git --no-optional-locks --no-lazy-fetch -C $DefinitionRoot ls-files --stage -v)
         $wanted = @($tree -creplace '^100644 blob ([a-f0-9]{40})\t',('H 100644 $1 0' + [char]9))
@@ -981,8 +990,8 @@ function Read-CompositionDefinition {
     $definition = Read-CompositionJson ($utf8.GetString($contents['composition.json']))
     $recipe = Read-CompositionJson ($utf8.GetString($contents['recipes/solution.json']))
     $order = @(Get-CompositionOrder $workplace $definition)
-    if (($definition.schemaVersion -eq 2) -ne ($tree.Count -eq 7)) { throw 'Composition tree and layout disagree.' }
-    if ($identity -and $utf8.GetString($contents['.gitignore']) -cne (Get-CompositionIgnoreText)) {
+    if (($definition.schemaVersion -eq 2) -ne $independentRoot) { throw 'Composition tree and layout disagree.' }
+    if ($identity -and $utf8.GetString($contents['.gitignore']) -cne (Get-CompositionIgnoreText -WithLicense:$withLicense)) {
         throw 'Workspace root ignore policy differs from the approved list.'
     }
     Assert-CompositionRecipe $recipe $definition
@@ -1180,7 +1189,7 @@ function Get-CompositionSources {
             $source.id -cnotmatch '\A[A-Za-z0-9][A-Za-z0-9_.-]{0,119}\z' -or
             $source.folder -cnotmatch '\A[A-Za-z0-9][A-Za-z0-9_.-]{0,119}(?<!\.)\z' -or
             $source.folder -in 'Integration','SDKs','Worktrees','Evidence','artifacts' -or
-            ($rootGit -and $source.folder -in 'recipes','workplace.json','composition.json','README.md','Bootstrap.ps1') -or
+            ($rootGit -and $source.folder -in 'recipes','workplace.json','composition.json','README.md','Bootstrap.ps1','LICENSE') -or
             $source.folder -match '^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)' -or
             $source.repository -cnotmatch '\Ahttps://[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?/[\w-]+/[A-Za-z0-9_][A-Za-z0-9_.-]*\.git\z' -or
             $source.commit -cnotmatch '\A[0-9a-f]{40}\z') {
