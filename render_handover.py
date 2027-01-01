@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 BASE = "https://github.com/Sakamoto0110/"
 WS = BASE + "PixieEngineWorkspace/"
 DOC = WS + "blob/docs/maintainer-handover/"
-PIN = "ad37dc08a29bde1d0d48ecc157f36d174b04b4c5"
+PIN = "524a55472efd9135e00ed7e4c2a081490b6e4825"
 SETUP = WS + "blob/" + PIN + "/README.md"
 GUIDE = DOC + "README.md"
 DECISIONS = DOC + "COORDINATION.md"
@@ -163,7 +163,7 @@ note("Two levels of access", "Reading, building and testing use public inputs. P
 
 start("01   /   Ownership", "How the system fits together",
       "A game contains a project, authored scenes, assets and optional C++ code. Editor changes those files. Engine runs the game both inside Editor and in the standalone player.")
-row("Workspace", "Commit ad37dc0 records the integration. workplace.json lists members, composition.json fixes source and SDK identities, and recipes/solution.json defines the solution.")
+row("Workspace", f"Commit {PIN[:7]} records the integration. workplace.json lists members, composition.json fixes source and SDK identities, and recipes/solution.json defines the solution.")
 row("Engine   131d4ed", "World, rendering, physics, C API, SDK, player and exporter. Start with PixieEngine/docs/architecture.md. Read public headers for callable API details.")
 row("Editor   827b924", "Project selection, viewport, authoring, undo and redo, save and session recovery. Start with PixieEditor/docs/handbook.md.")
 row("Inspector   73a8224", "Shared property views, field discovery, validation and bindings. Read PixieInspector/docs/modules/core/REFERENCE.md.")
@@ -176,15 +176,15 @@ links("View the four full commit IDs", WS+"blob/"+PIN+"/composition.json", "Trac
 start("02   /   Source", "Prepare a clean checkout",
       "Use a short path on a local Windows x64 volume. Start outside other Git repositories and avoid junctions. Open PowerShell 7.5 or later and keep this session for pages 3 through 5.")
 head("Install the prerequisites")
-para("Use Git, Python 3.11+, Visual Studio 2026 with MSBuild, x64 C++ tools, Windows SDK 10.0.26100.0 and bundled CMake 4.2+. Install .NET SDK 10.0.403 exactly and .NET Framework 4.8.1 for the second managed Lib test. The CPU needs AVX2, FMA and F16C. Graphics tests use desktop OpenGL 4.5.")
+para("Install Git, Python 3.11+, VS 2026 with MSBuild, x64 C++ tools, Windows SDK 10.0.26100.0, CMake 4.2+, .NET SDK 10.0.403, .NET Framework 4.8.1, the x64 VC++ runtime and Vulkan loader. Use AVX2, FMA, F16C and desktop OpenGL 4.5.")
 para("For a side-by-side .NET installation, set DOTNET_ROOT to the folder with the expected dotnet.exe and put it first on PATH. Verify dotnet --version from PixieEditor after acquisition. Editor disables roll-forward.")
 head("Inspect the tested snapshot")
-code("""
+code(f"""
     $ErrorActionPreference = 'Stop'
     $PSNativeCommandUseErrorActionPreference = $true
     git clone https://github.com/Sakamoto0110/PixieEngineWorkspace.git
     Set-Location ./PixieEngineWorkspace
-    $revision = 'ad37dc08a29bde1d0d48ecc157f36d174b04b4c5'
+    $revision = '{PIN}'
     git switch --detach $revision
     git status --short --branch
     $inspection = ./Bootstrap.ps1 -Action inspect -Revision $revision
@@ -377,7 +377,6 @@ def fields(section, rows):
                 fillColor=HexColor("#F4FAF9"), textColor=HexColor(INK),
                 maxlen=220, forceBorder=True)
         y += 32
-    y += 0
 
 
 fields("People", [[("outgoing","Outgoing contact or delegate"), ("incoming","Incoming maintainer"),

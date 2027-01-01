@@ -2,7 +2,7 @@
 
 **Windows x64 · 1 January 2027** · [Download the fillable handover](Pixie-Maintainer-Handover.pdf) · [Decisions and open work](COORDINATION.md)
 
-Start with a **new clone of the default branch**. This documentation branch is for reading. Running setup here will fail because the bootstrap files live on `main`. Keep this page open while you follow the [tested workspace instructions](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/ad37dc08a29bde1d0d48ecc157f36d174b04b4c5/README.md). The exact four member commits and SDK catalog are in [composition.json](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/ad37dc08a29bde1d0d48ecc157f36d174b04b4c5/composition.json).
+Start with a **new clone of the default branch**. To replay the exact checks, run `git switch --detach 524a55472efd9135e00ed7e4c2a081490b6e4825` immediately after cloning, before setting `$revision`. This documentation branch is for reading. Running setup here will fail because the bootstrap files live on `main`. Keep this page open while you follow the [tested workspace instructions](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/524a55472efd9135e00ed7e4c2a081490b6e4825/README.md). The exact four member commits and SDK catalog are in [composition.json](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/524a55472efd9135e00ed7e4c2a081490b6e4825/composition.json).
 
 ## Your first session
 

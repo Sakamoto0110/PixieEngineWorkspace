@@ -1,0 +1,602 @@
+{
+  "date": "2027-01-01",
+  "repository": "Sakamoto0110/PixieEngine",
+  "commit": "131d4ed4227323b6b5ebcdf511f97d00efa9e794",
+  "platform": "Windows x64",
+  "preset": "ci",
+  "renderer": "Mesa 26.2.4 llvmpipe",
+  "executions": 98,
+  "passed": 98,
+  "skipped": 0,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "body-authoring",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.627093
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.56333
+      }
+    },
+    {
+      "name": "boids-module",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.606858
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.537798
+      }
+    },
+    {
+      "name": "boids-project",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.510464
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.543
+      }
+    },
+    {
+      "name": "collision-layers",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.492795
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.446943
+      }
+    },
+    {
+      "name": "compound-authoring",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.654489
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.419696
+      }
+    },
+    {
+      "name": "coupling-lab-module",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.619336
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.575143
+      }
+    },
+    {
+      "name": "coupling-lab-project",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.05426
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.735904
+      }
+    },
+    {
+      "name": "declarative-data-contract",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 28.3308
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 53.0046
+      }
+    },
+    {
+      "name": "deterministic-capture",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 32.1339
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 10.776
+      }
+    },
+    {
+      "name": "devchannel-tests",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.90434
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 3.14848
+      }
+    },
+    {
+      "name": "engine-tests",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 23.1529
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 23.6282
+      }
+    },
+    {
+      "name": "export-fixture-cleanup",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.251558
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.231992
+      }
+    },
+    {
+      "name": "export-producer-refusals",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.917985
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.810156
+      }
+    },
+    {
+      "name": "flocks-module",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 17.1324
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 1.27805
+      }
+    },
+    {
+      "name": "flocks-project",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 4.72566
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.695009
+      }
+    },
+    {
+      "name": "independent-destinations",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.33802
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 2.47524
+      }
+    },
+    {
+      "name": "light-lab-module",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.0926
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 1.27769
+      }
+    },
+    {
+      "name": "light-lab-project",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.36101
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 1.32556
+      }
+    },
+    {
+      "name": "light-machine-module",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.902788
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.939773
+      }
+    },
+    {
+      "name": "light-machine-project",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.68287
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 1.23619
+      }
+    },
+    {
+      "name": "lighting-tests",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 21.7492
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 33.0763
+      }
+    },
+    {
+      "name": "local-gravity-runtime-qualification",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 7.91221
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 1.67922
+      }
+    },
+    {
+      "name": "local-gravity-world-base-rejection",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 8.00287
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 1.41988
+      }
+    },
+    {
+      "name": "lumen-facility-route",
+      "group": "advisory",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 84.8524
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 41.3259
+      }
+    },
+    {
+      "name": "module-lifetime",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.361543
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.460354
+      }
+    },
+    {
+      "name": "movement-authoring",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.64978
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.504112
+      }
+    },
+    {
+      "name": "msvc-compatibility",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.0321607
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.132173
+      }
+    },
+    {
+      "name": "particles-module",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.2939
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.746438
+      }
+    },
+    {
+      "name": "particles-project",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.19846
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.865645
+      }
+    },
+    {
+      "name": "pixie-scene-capi",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.99858
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 1.34907
+      }
+    },
+    {
+      "name": "player-command-parity",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.05594
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.0783775
+      }
+    },
+    {
+      "name": "player-profiles",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 2.19599
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 2.16153
+      }
+    },
+    {
+      "name": "project-code",
+      "group": "project-code",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 118.473
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 151.199
+      }
+    },
+    {
+      "name": "project-code-preserving-generation",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 2.41519
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 2.48549
+      }
+    },
+    {
+      "name": "project-debug-tests",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.54293
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 1.78937
+      }
+    },
+    {
+      "name": "projection-room-lighting-angled",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 2.54345
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 2.18221
+      }
+    },
+    {
+      "name": "projection-room-lighting-first-person",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 2.48431
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 1.86353
+      }
+    },
+    {
+      "name": "projection-room-lighting-overhead",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 2.56434
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 1.98864
+      }
+    },
+    {
+      "name": "projection-room-simulation",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.383331
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.107121
+      }
+    },
+    {
+      "name": "runtime-tests",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 14.6087
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 5.36805
+      }
+    },
+    {
+      "name": "scene-lab-checkpoints",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 15.5083
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 12.084
+      }
+    },
+    {
+      "name": "scene-lab-route",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 47.9461
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 42.8207
+      }
+    },
+    {
+      "name": "scene-save",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 3.09794
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 6.00969
+      }
+    },
+    {
+      "name": "sdk-identity",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.115076
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.92787
+      }
+    },
+    {
+      "name": "sdk-identity-cpp-module",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.0889298
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.598856
+      }
+    },
+    {
+      "name": "snapshot-light-lab-rooms-running",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 7.43322
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 13.677
+      }
+    },
+    {
+      "name": "sparks-module",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 1.34664
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.636822
+      }
+    },
+    {
+      "name": "sparks-project",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.831816
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.736917
+      }
+    },
+    {
+      "name": "sprites-project",
+      "group": "regular",
+      "Debug": {
+        "outcome": "passed",
+        "seconds": 0.629995
+      },
+      "Release": {
+        "outcome": "passed",
+        "seconds": 0.66465
+      }
+    }
+  ]
+}
