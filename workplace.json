@@ -29,8 +29,8 @@
       "remoteName": "origin"
     }
   ],
-  "platformVersion": "0.17.0.0",
+  "platformVersion": "1.0.0.0",
   "profileRevision": "16",
-  "revision": "24",
+  "revision": "25",
   "schemaVersion": 1
 }
